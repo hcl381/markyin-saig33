@@ -59,7 +59,7 @@ async function model(env,answers,isDraft) {
     const response=await fetch('https://llm.markyin.com/v1/chat/completions',{
       method:'POST',redirect:'manual',signal:controller.signal,
       headers:{'Content-Type':'application/json',Accept:'application/json','User-Agent':'Shuming-SAIG/1.0',Authorization:'Bearer '+key},
-      body:JSON.stringify({model:'qwen4-max',stream:false,enable_thinking:false,max_tokens:isDraft?1800:512,temperature:0.25,
+      body:JSON.stringify({model:'qwen4-max',stream:false,enable_thinking:false,max_tokens:1800,temperature:0.25,
         messages:[{role:'system',content:common+(isDraft?draft:follow+instruction)},{role:'user',content:JSON.stringify(answers)}]})
     })
     if(!response.ok) {
