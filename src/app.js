@@ -46,7 +46,7 @@ function chat(draft=''){
  <h2><label for="answer">${esc(questions[n])}</label></h2>
  <div class="input"><textarea id="answer" maxlength="600" placeholder="从一个画面、一句话写起……">${esc(draft)}</textarea><small id="count">${draft.length} / 600</small></div>
  <div class="chips">${hints[n].map((t,i)=>btn('hint',t+'…','',`data-i="${i}"`)).join('')}</div>
- <div class="actions">${n?btn('back','上一问')+btn('skip','直接成信'):btn('shuffle','<svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M14 7a6 6 0 1 0-1 5M10 7h4V3"/></svg>换个问题')}${btn('next',(n===2?'整理成信':'下一问'),'primary')}</div>
+ <div class="actions dock">${n?btn('back','上一问')+btn('skip','直接成信'):btn('shuffle','<svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M14 7a6 6 0 1 0-1 5M10 7h4V3"/></svg>换个问题')}${btn('next',(n===2?'整理成信':'下一问'),'primary')}</div>
  </div>${address('train',localDate())}</article>
  <p class="note">发送后，赛方 AI 将处理你的回答。${btn('privacy','确认前本站不保存。')}</p>`,
  '聊三个小问题，约 3 分钟，留一封只有你能打开的信。')
@@ -65,15 +65,15 @@ function edit(){
  page('edit','把这封信，改成<em>你的话</em>',`<article class="card">
  <div class="writing"><label>信件标题<input id="title" maxlength="100" value="${esc(data.title)}"></label><h3>亲爱的十年后的我，</h3>${rows()}
  <label>留给未来的一个问题（选填）<input id="question" maxlength="600" value="${esc(data.question)}"></label>${data.answers.length===3?`<div class="source"><details><summary>第 3 问 · 查看原话</summary><blockquote>${esc(data.answers[2])}</blockquote></details>${btn('resetQuestion','恢复原话')}</div>`:''}</div>
- <aside>${art(data.stamp,data.date)}<h3>挑一枚邮票</h3><div class="choices">${Object.entries(stamps).map(([s,t])=>btn('stamp',t,'',`data-stamp="${s}" aria-pressed="${s===data.stamp}"`)).join('')}</div></aside>
- </article><div class="bottom">${btn('revise','返回对话')}${btn('preview','预览整封信','primary')}</div>`,'AI 已根据你的回答整理初稿。点正文就能改，逐句核对后再封存。')
+ <aside class="picker">${art(data.stamp,data.date)}<h3>挑一枚邮票</h3><div class="choices">${Object.entries(stamps).map(([s,t])=>btn('stamp',t,'',`data-stamp="${s}" aria-pressed="${s===data.stamp}"`)).join('')}</div></aside>
+ </article><div class="bottom dock">${btn('revise','返回对话')}${btn('preview','预览整封信','primary')}</div>`,'AI 已根据你的回答整理初稿。点正文就能改，逐句核对后再封存。')
  document.querySelectorAll('[data-line]').forEach(fit)
 }
 function fit(el){el.style.height='auto';el.style.height=el.scrollHeight+4+'px'}
 function letter(read=false){
  page(read?'read':'preview',esc(data.title),`<article class="card"><section class="writing prose"><h3>亲爱的十年后的我，</h3>${data.lines.map(l=>`<p>${esc(l.text)}</p>`).join('')}${data.question?`<p>${esc(data.question)}</p>`:''}<p class="from">—— ${data.date.slice(0,4)} 年的我</p></section>${address(data.stamp,data.date)}</article>
  ${read?`<article class="reply"><h2>写给当年的自己</h2>${data.reply?`<p class="prose">${esc(data.reply)}</p>`:'<textarea id="reply" maxlength="3000" placeholder="那时候的我，你好……" aria-label="回信"></textarea>'}
- <div class="actions">${btn('lock','锁定信件')}${btn('backup','下载加密备份')}${data.reply?'':btn('send','保存回信','primary')}</div></article>`:`<div class="bottom">${btn('edit','返回修改')}${btn('seal','设置密码，确认封存','primary')}</div>`}`,read?'已解锁 · 仅本人可见':'封存前预览 · 还没有保存')
+ <div class="actions dock">${btn('lock','锁定信件')}${btn('backup','下载加密备份')}${data.reply?'':btn('send','保存回信','primary')}</div></article>`:`<div class="bottom dock">${btn('edit','返回修改')}${btn('seal','设置密码，确认封存','primary')}</div>`}`,read?'已解锁 · 仅本人可见':'封存前预览 · 还没有保存')
 }
 const password=(fresh=false)=>`<label>取信密码<input type="password" autocomplete="${fresh?'new':'current'}-password" id="password" placeholder="至少 8 个字符"></label>`
 function locked(){
