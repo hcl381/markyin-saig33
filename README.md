@@ -30,4 +30,5 @@ node preview.mjs
 - src/app.js、index.html、style.css 管理写信、核对、封存、读信和回信。src/stamp.js 负责 SVG 邮票。
 - src/client.js 管理端侧加密、解锁、备份和请求。src/server/index.js 提供模型调用、限流、密文存取与回信版本检查。
 - build.mjs 将资源嵌入 dist/server/index.js。部署到自己的 Sites 项目时将 .openai/hosting.json 中的 project_id 换为新站编号，绑定 D1 为 DB，配置服务端机密 SAIG_KEY。新数据库由 Worker 首次请求建表。勿复用他人站点身份。
+- 移动优先排版自检：`node layout-check.cjs [网址]`，依赖 Playwright。默认检查公网站点在 320、390、1440 三种宽度下的横向溢出、主按钮位置与高度、输入字号和说明弹窗形态，不调用模型、不写信。
 - 可选浏览器回归测试依赖 Playwright 1.62.1 和 Chromium。安装后在服务启动时运行 `node verify.cjs http://127.0.0.1:15333/ verification`。将消耗三次真实模型调用并保存一封虚构测试信。覆盖来源、确认前无写入、错误口令、跨浏览器取信、并发回信冲突、旧备份恢复与锁定。
